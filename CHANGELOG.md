@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on "Keep a Changelog" (https://keepachangelog.com/en/1.0.0/)
 
 
+## [1.1.2]
+### Fixed
+ - `xlrd` is now a required dependency, so `.xls` files (e.g. the IBGE dictionaries of PNAD / PNAD Contínua) can be read after a clean install. Before, `pd.read_excel` failed with `ImportError: Missing optional dependency 'xlrd'` unless it was installed separately.
+
 ## [1.1.1]
 ### Added
  - `s4h_code_from_rules()`: build a categorical code from conditions on several raw columns. Each rule is `{"when": {column: [codes]}, "code": code}`; rules are checked in order and the first one a record meets gives the code. For variables that need several columns at once, e.g. completed education from the level reached, the last grade approved and the title obtained (GEIH `P3042`, `P3042S1`, `P3043`).

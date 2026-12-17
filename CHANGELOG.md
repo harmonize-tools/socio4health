@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on "Keep a Changelog" (https://keepachangelog.com/en/1.0.0/)
 
 
+## [1.1.1]
+### Added
+ - `s4h_code_from_rules()`: build a categorical code from conditions on several raw columns. Each rule is `{"when": {column: [codes]}, "code": code}`; rules are checked in order and the first one a record meets gives the code. For variables that need several columns at once, e.g. completed education from the level reached, the last grade approved and the title obtained (GEIH `P3042`, `P3042S1`, `P3043`).
+ - `Survey(derive_from_rules=...)`: `{column: [rules]}` in the survey JSON, applied by `s4h_harmonize_records()` to the raw records with `s4h_code_from_rules()`. The columns the rules use are read even when no mapping asks for them.
+
 ## [1.1.0]
 ### Added
  - `Schema`: reads a harmonized mapping (table, type and labels of each variable) and builds its codebook with `Schema.codebook()`.

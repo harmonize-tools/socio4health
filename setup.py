@@ -70,6 +70,7 @@ setup(
         "pyreadstat>=1.2.6",
         "py7zr>=0.20.8",
         "openpyxl>=3.1.2",
+        "xlrd==2.0.2",
         "appdirs>=1.4.4",
         "pyarrow>=12.0.0",
         "pyzipper==0.3.6",
